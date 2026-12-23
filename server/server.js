@@ -9,7 +9,13 @@ const orderroots = require('./roots/orderroots')
 
 const app = express()
 
-app.use(cors())
+
+app.use(cors({
+  origin: [
+    'http://localhost:5173',
+    'https://shopsphere-store-2026.netlify.app/'
+  ]
+}))
 app.use(express.json())
 
 // API Routes

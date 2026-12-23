@@ -7,7 +7,7 @@ import creamTrousers from './assets/pants1.avif'
 import heels from './assets/heels1.jpeg'
 import miniHandbag from './assets/handbag.avif'
 import earrings from './assets/earrings.webp'
-
+const API_URL = 'https://shopsphere-5des.onrender.com'
 const productImages = {
   'top1.jpeg': navyTop,
   'pants1.avif': creamTrousers,
@@ -31,7 +31,7 @@ function App() {
   const [loadingProducts, setLoadingProducts] = useState(true)
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/products')
+    fetch('https://shopsphere-5des.onrender.com')
       .then(response => {
         if (!response.ok) {
           throw new Error('Failed to fetch products')
@@ -115,7 +115,7 @@ const [adminLoggedIn, setAdminLoggedIn] = useState(false)
 
     try {
       
-      const response = await fetch('http://localhost:5000/api/orders', {
+      const response = await fetch('https://shopsphere-5des.onrender.com/api/orders', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -155,7 +155,7 @@ const [adminLoggedIn, setAdminLoggedIn] = useState(false)
 
     try {
       
-      const response = await fetch('http://localhost:5000/api/orders', {
+      const response = await fetch('https://shopsphere-5des.onrender.com/api/orders', {
   headers: {
     'x-admin-key': adminKey
   }
@@ -178,7 +178,7 @@ const [adminLoggedIn, setAdminLoggedIn] = useState(false)
   e.preventDefault()
 
   try {
-    const response = await fetch('http://localhost:5000/api/orders', {
+    const response = await fetch('https://shopsphere-5des.onrender.com/api/orders', {
       headers: {
         'x-admin-key': adminKey
       }
@@ -203,7 +203,7 @@ const [adminLoggedIn, setAdminLoggedIn] = useState(false)
     e.preventDefault()
 
     try {
-      const response = await fetch('http://localhost:5000/api/products', {
+      const response = await fetch('https://shopsphere-5des.onrender.com/api/products', {
         method: 'POST',
         headers: {
   'Content-Type': 'application/json',
@@ -238,7 +238,7 @@ const [adminLoggedIn, setAdminLoggedIn] = useState(false)
         stock: 10
       })
 
-      const productsResponse = await fetch('http://localhost:5000/api/products')
+      const productsResponse = await fetch('https://shopsphere-5des.onrender.com/api/products')
       const productsData = await productsResponse.json()
       setProducts(productsData)
 
@@ -255,7 +255,7 @@ const [adminLoggedIn, setAdminLoggedIn] = useState(false)
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/products/${productId}`,
+        `https://shopsphere-5des.onrender.com/api/products/${productId}`,
         {
   method: 'DELETE',
   headers: {
@@ -282,7 +282,7 @@ const [adminLoggedIn, setAdminLoggedIn] = useState(false)
   const updateOrderStatus = async (orderId, newStatus) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/orders/${orderId}/status`,
+        `https://shopsphere-5des.onrender.com/api/orders/${orderId}/status`,
         {
           method: 'PUT',
          
