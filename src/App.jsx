@@ -65,6 +65,9 @@ function App() {
   const [paymentMethod, setPaymentMethod] = useState('Cash on Delivery')
   const [orderPlaced, setOrderPlaced] = useState(false)
   const [showAdmin, setShowAdmin] = useState(false)
+  const [adminKey, setAdminKey] = useState('')
+const [showAdminLogin, setShowAdminLogin] = useState(false)
+const [adminLoggedIn, setAdminLoggedIn] = useState(false)
   const [orders, setOrders] = useState([])
   const [loadingOrders, setLoadingOrders] = useState(false)
   const [adminError, setAdminError] = useState('')
@@ -111,10 +114,12 @@ function App() {
     setPlacingOrder(true)
 
     try {
+      
       const response = await fetch('http://localhost:5000/api/orders', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
+        
         },
         body: JSON.stringify({
           customerName,
@@ -149,7 +154,12 @@ function App() {
     setAdminError('')
 
     try {
-      const response = await fetch('http://localhost:5000/api/orders')
+      
+      const response = await fetch('http://localhost:5000/api/orders', {
+  headers: {
+    'x-admin-key': adminKey
+  }
+})
 
       if (!response.ok) {
         throw new Error('Unable to fetch orders')
@@ -164,6 +174,30 @@ function App() {
       setLoadingOrders(false)
     }
   }
+  const handleAdminLogin = async (e) => {
+  e.preventDefault()
+
+  try {
+    const response = await fetch('http://localhost:5000/api/orders', {
+      headers: {
+        'x-admin-key': adminKey
+      }
+    })
+
+    if (!response.ok) {
+      throw new Error('Incorrect admin password')
+    }
+
+    const data = await response.json()
+    setOrders(data)
+    setAdminLoggedIn(true)
+    setShowAdminLogin(false)
+    setShowAdmin(true)
+
+  } catch (error) {
+    setAdminError(error.message)
+  }
+}
   // ADD NEW PRODUCT
   const handleAddProduct = async (e) => {
     e.preventDefault()
@@ -172,8 +206,9 @@ function App() {
       const response = await fetch('http://localhost:5000/api/products', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json'
-        },
+  'Content-Type': 'application/json',
+  'x-admin-key': adminKey
+},
         body: JSON.stringify({
           name: newProduct.name,
           category: newProduct.category,
@@ -221,7 +256,12 @@ function App() {
     try {
       const response = await fetch(
         `http://localhost:5000/api/products/${productId}`,
-        { method: 'DELETE' }
+        {
+  method: 'DELETE',
+  headers: {
+    'x-admin-key': adminKey
+  }
+}
       )
 
       const data = await response.json()
@@ -245,9 +285,11 @@ function App() {
         `http://localhost:5000/api/orders/${orderId}/status`,
         {
           method: 'PUT',
+         
           headers: {
-            'Content-Type': 'application/json'
-          },
+  'Content-Type': 'application/json',
+  'x-admin-key': adminKey
+},
           body: JSON.stringify({ status: newStatus })
         }
       )
@@ -325,7 +367,40 @@ function App() {
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0)
 
   return (
+    <>
+    {showAdminLogin && (
+  <div className="admin-login-overlay">
+    <form className="admin-login-box" onSubmit={handleAdminLogin}>
+      <h2>Admin Login</h2>
+
+      <input
+        type="password"
+        placeholder="Enter Admin Password"
+        value={adminKey}
+        onChange={(e) => setAdminKey(e.target.value)}
+        required
+      />
+
+      {adminError && <p className="error-message">{adminError}</p>}
+
+      <button type="submit">Login</button>
+
+      <button
+        type="button"
+        onClick={() => {
+          setShowAdminLogin(false)
+          setAdminError('')
+          setAdminKey('')
+        }}
+      >
+        Cancel
+      </button>
+    </form>
+  </div>
+  
+)}
     <div className="app">
+
       <div className="announcement">
         Free shipping on orders above ₹1,499 | Shop your favourites!
       </div>
@@ -345,14 +420,11 @@ function App() {
             🛒 Cart ({cartCount})
           </button>
           <button
-            className="cart-button"
-            onClick={() => {
-              setShowAdmin(true)
-              fetchOrders()
-            }}
-          >
-            Admin Dashboard
-          </button>
+  className="cart-button"
+  onClick={() => setShowAdminLogin(true)}
+>
+  Admin Dashboard
+</button>
         </div>
       </header>
 
@@ -979,6 +1051,7 @@ function App() {
         <p>© 2026 ShopSphere. All rights reserved.</p>
       </footer>
     </div>
+    </>
   )
 }
 

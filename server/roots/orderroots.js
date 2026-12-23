@@ -3,9 +3,11 @@ const express = require('express')
 const router = express.Router()
 const Order = require('../models/order')
 const Product = require('../models/Product')
+const adminAuth = require('../middleware/adminAuth')
 
 // CREATE a customer order
 router.post('/', async (req, res) => {
+  
   try {
     const {
       customerName,
@@ -84,7 +86,8 @@ router.post('/', async (req, res) => {
 })
 
 // UPDATE order status
-router.put('/:id/status', async (req, res) => {
+
+  router.put('/:id/status', adminAuth, async (req, res) => {
   try {
     const { status } = req.body
 
@@ -126,7 +129,7 @@ router.put('/:id/status', async (req, res) => {
 })
 
 // GET all orders (temporary development endpoint)
-router.get('/', async (req, res) => {
+router.get('/', adminAuth, async (req, res) => {
   try {
     const orders = await Order.find().sort({ createdAt: -1 })
     res.json(orders)
