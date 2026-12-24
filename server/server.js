@@ -38,11 +38,16 @@ app.get('/api/health', (req, res) => {
 mongoose.connect(process.env.MONGODB_URI, {
   serverSelectionTimeoutMS: 15000
 })
-  .then(() => console.log('MongoDB Connected Successfully!'))
-  .catch(error => console.log('MongoDB Connection Failed:', error))
+.then(() => {
+  console.log('MongoDB Connected Successfully!')
+})
+.catch(error => {
+  console.log('MongoDB Connection Failed:', error.message)
 
-const PORT = process.env.PORT || 5000
-
-app.listen(PORT, () => {
-  console.log(`ShopSphere server running on port ${PORT}`)
+  if (error.reason && error.reason.servers) {
+    for (const [address, server] of error.reason.servers) {
+      console.log('Server:', address)
+      console.log('Server Error:', server.error?.message)
+    }
+  }
 })
