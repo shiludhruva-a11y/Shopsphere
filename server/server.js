@@ -35,9 +35,11 @@ app.get('/api/health', (req, res) => {
   })
 })
 
-mongoose.connect(process.env.MONGODB_URI)
+mongoose.connect(process.env.MONGODB_URI, {
+  serverSelectionTimeoutMS: 15000
+})
   .then(() => console.log('MongoDB Connected Successfully!'))
-  .catch(error => console.log('MongoDB Connection Failed:', error.message))
+  .catch(error => console.log('MongoDB Connection Failed:', error))
 
 const PORT = process.env.PORT || 5000
 
