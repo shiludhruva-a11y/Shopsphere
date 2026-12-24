@@ -31,7 +31,7 @@ function App() {
   const [loadingProducts, setLoadingProducts] = useState(true)
 
   useEffect(() => {
-    fetch('https://shopsphere-5des.onrender.com')
+    fetch('https://shopsphere-5des.onrender.com/api/products')
       .then(response => {
         if (!response.ok) {
           throw new Error('Failed to fetch products')
