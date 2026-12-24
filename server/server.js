@@ -11,16 +11,10 @@ const app = express()
 
 
 
-app.use(cors({
-  origin: [
-    'http://localhost:5173',
-    'https://shopsphere-store-2026.netlify.app'
-  ],
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
-  allowedHeaders: ['Content-Type', 'x-admin-key']
-}))
+app.use(cors())
 
 app.use(express.json())
+
 
 // API Routes
 
